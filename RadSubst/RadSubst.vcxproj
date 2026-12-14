@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.props" Condition="Exists('..\packages\Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.props')" />
+  <Import Project="..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\build\Microsoft.Windows.SDK.BuildTools.props" Condition="Exists('..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\build\Microsoft.Windows.SDK.BuildTools.props')" />
+  <Import Project="..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props" Condition="Exists('..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.Base.2.7.0\build\native\Microsoft.WindowsAppSDK.Base.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Base.2.7.0\build\native\Microsoft.WindowsAppSDK.Base.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.Runtime.2.7.0\build\native\Microsoft.WindowsAppSDK.Runtime.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Runtime.2.7.0\build\native\Microsoft.WindowsAppSDK.Runtime.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.7.0\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.7.0\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.Foundation.2.7.0\build\native\Microsoft.WindowsAppSDK.Foundation.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Foundation.2.7.0\build\native\Microsoft.WindowsAppSDK.Foundation.props')" />
+  <Import Project="..\packages\Microsoft.WindowsAppSDK.WinUI.2.7.0\build\native\Microsoft.WindowsAppSDK.WinUI.props" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.WinUI.2.7.0\build\native\Microsoft.WindowsAppSDK.WinUI.props')" />
+  <PropertyGroup Label="Globals">
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <ProjectGuid>{39623327-CD96-43DA-AB3F-9D9C1A5DA0AC}</ProjectGuid>
+    <ProjectName>RadSubst</ProjectName>
+    <RootNamespace>RadSubst</RootNamespace>
+    <TargetName>$(RootNamespace)</TargetName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
+    <AppContainerApplication>false</AppContainerApplication>
+    <AppxPackage>false</AppxPackage>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.17763.0</WindowsTargetPlatformMinVersion>
+    <UseWinUI>true</UseWinUI>
+    <!-- Unpackaged: a plain .exe folder. -->
+    <WindowsPackageType>None</WindowsPackageType>
+    <!--
+      Debug / Release: self-contained - the Windows App SDK runtime DLLs are copied next to the exe.
+      ReleaseShared:   framework-dependent - uses the shared Windows App Runtime (2.7 or a later 2.x) installed
+                       on the PC, so the output is much smaller. If it's missing, a prompt offers the download.
+    -->
+    <WindowsAppSDKSelfContained Condition="'$(WindowsAppSDKSelfContained)'=='' and '$(Configuration)'=='ReleaseShared'">false</WindowsAppSDKSelfContained>
+    <WindowsAppSDKSelfContained Condition="'$(WindowsAppSDKSelfContained)'==''">true</WindowsAppSDKSelfContained>
+    <WindowsAppSDKBootstrapAutoInitializeOptions_OnNoMatch_ShowUI>true</WindowsAppSDKBootstrapAutoInitializeOptions_OnNoMatch_ShowUI>
+    <EnableMsixTooling>true</EnableMsixTooling>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|ARM64">
+      <Configuration>Debug</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|ARM64">
+      <Configuration>Release</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseShared|x64">
+      <Configuration>ReleaseShared</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ReleaseShared|ARM64">
+      <Configuration>ReleaseShared</Configuration>
+      <Platform>ARM64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <DesktopCompatible>true</DesktopCompatible>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'!='Debug'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <!-- The built app, such as Bin\x64Release\RadSubst.exe. SolutionDir is only set when building the solution, so
+         building RadSubst.vcxproj on its own uses the folder above this one, where the solution is. -->
+    <_RadSubstSolutionDir>$(SolutionDir)</_RadSubstSolutionDir>
+    <_RadSubstSolutionDir Condition="'$(_RadSubstSolutionDir)' == '' or '$(_RadSubstSolutionDir)' == '*Undefined*'">$(MSBuildProjectDirectory)\..\</_RadSubstSolutionDir>
+    <OutDir>$(_RadSubstSolutionDir)Bin\$(Platform)$(Configuration)\</OutDir>
+    <!-- Intermediate files, relative to this project's folder: RadSubst\Int\x64Release\. -->
+    <IntDir>Int\$(Platform)$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)pch.pch</PrecompiledHeaderOutputFile>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalOptions>%(AdditionalOptions) /bigobj</AdditionalOptions>
+      <!-- We supply our own wWinMain so we can run headless with "-restore" at login. -->
+      <PreprocessorDefinitions>DISABLE_XAML_GENERATED_MAIN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <AdditionalDependencies>shell32.lib;ole32.lib;advapi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ResourceCompile>
+      <!-- Marks the version resource as a debug build (RadSubst.rc). -->
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ResourceCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'!='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="RadSubst.rc" />
+    <!-- Embedded in the exe by RadSubst.rc, so not copied to the output. -->
+    <Image Include="RadSubst.ico">
+      <DeploymentContent>false</DeploymentContent>
+    </Image>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="SubstService.h" />
+    <ClInclude Include="Version.h" />
+    <ClInclude Include="App.xaml.h">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="MainWindow.xaml.h">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="DriveMapping.h">
+      <DependentUpon>DriveMapping.idl</DependentUpon>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <Page Include="MainWindow.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="SubstService.cpp" />
+    <ClCompile Include="App.xaml.cpp">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="MainWindow.xaml.cpp">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="DriveMapping.cpp">
+      <DependentUpon>DriveMapping.idl</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="MainWindow.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="DriveMapping.idl" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <!--
+    WinUI's metadata refers to WebView2 types, so C++/WinRT needs Microsoft.Web.WebView2.Core.winmd to build. RadSubst
+    doesn't use WebView2, so only that file is referenced: the WebView2 package's build file isn't imported, which keeps
+    its DLLs out of the output.
+  -->
+  <ItemGroup>
+    <Reference Include="..\packages\Microsoft.Web.WebView2.1.0.3719.77\lib\Microsoft.Web.WebView2.Core.winmd">
+      <IsWinMDFile>true</IsWinMDFile>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\packages\Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets" Condition="Exists('..\packages\Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')" />
+    <Import Project="..\packages\Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.targets" Condition="Exists('..\packages\Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.targets')" />
+    <Import Project="..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\build\Microsoft.Windows.SDK.BuildTools.targets" Condition="Exists('..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\build\Microsoft.Windows.SDK.BuildTools.targets')" />
+    <Import Project="..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets" Condition="Exists('..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.Base.2.7.0\build\native\Microsoft.WindowsAppSDK.Base.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Base.2.7.0\build\native\Microsoft.WindowsAppSDK.Base.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.Runtime.2.7.0\build\native\Microsoft.WindowsAppSDK.Runtime.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Runtime.2.7.0\build\native\Microsoft.WindowsAppSDK.Runtime.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.7.0\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.7.0\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.Foundation.2.7.0\build\native\Microsoft.WindowsAppSDK.Foundation.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.Foundation.2.7.0\build\native\Microsoft.WindowsAppSDK.Foundation.targets')" />
+    <Import Project="..\packages\Microsoft.WindowsAppSDK.WinUI.2.7.0\build\native\Microsoft.WindowsAppSDK.WinUI.targets" Condition="Exists('..\packages\Microsoft.WindowsAppSDK.WinUI.2.7.0\build\native\Microsoft.WindowsAppSDK.WinUI.targets')" />
+  </ImportGroup>
+  <!--
+    The Windows App SDK's WindowsAppRuntimeAutoInitializer target adds WindowsAppRuntimeAutoInitializer.cpp once for
+    each different set of PreprocessorDefinitions among the ClCompile items (MSB4120), so it's compiled twice, giving
+    warnings MSB8027 and LNK4042. Keep only the first copy, which has the project's own defines.
+  -->
+  <Target Name="RemoveDuplicateWindowsAppRuntimeAutoInitializer" AfterTargets="WindowsAppRuntimeAutoInitializer">
+    <RemoveDuplicates Inputs="@(ClCompile)">
+      <Output TaskParameter="Filtered" ItemName="_ClCompileWithoutDuplicates" />
+    </RemoveDuplicates>
+    <ItemGroup>
+      <ClCompile Remove="@(ClCompile)" />
+      <ClCompile Include="@(_ClCompileWithoutDuplicates)" />
+      <_ClCompileWithoutDuplicates Remove="@(_ClCompileWithoutDuplicates)" />
+    </ItemGroup>
+  </Target>
+  <!--
+    Release and ReleaseShared builds copy the Visual C++ runtime that RadSubst.exe uses into the output folder,
+    so the app runs without the Visual C++ Redistributable being installed. (The Windows App SDK files only
+    use the Universal C Runtime, which is part of Windows.) Microsoft allows this "app-local" copy.
+  -->
+  <Target Name="CopyVCRuntime" AfterTargets="Build" BeforeTargets="StagePackageFiles" Condition="'$(Configuration)' != 'Debug'">
+    <ItemGroup>
+      <_VCRuntimeFolder Include="$([System.IO.Directory]::GetDirectories('$(VCToolsRedistInstallDir)$(PlatformTarget)', 'Microsoft.VC*.CRT'))" />
+      <_VCRuntimeDll Include="%(_VCRuntimeFolder.Identity)\msvcp140.dll;%(_VCRuntimeFolder.Identity)\vcruntime140.dll;%(_VCRuntimeFolder.Identity)\vcruntime140_1.dll" />
+      <_VCRuntimeDll Remove="@(_VCRuntimeDll)" Condition="!Exists('%(Identity)')" />
+    </ItemGroup>
+    <Error Condition="'@(_VCRuntimeDll)' == ''" Text="The Visual C++ runtime wasn't found under $(VCToolsRedistInstallDir)$(PlatformTarget)." />
+    <Copy SourceFiles="@(_VCRuntimeDll)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+  <!--
+    After a Release build, zip the app for distribution as dist\RadSubst-<platform>-full.zip, containing a
+    RadSubst folder with just the files needed to run it (see PackageExclude below).
+    A ReleaseShared build makes dist\RadSubst-<platform>.zip, which needs the Windows App Runtime.
+    Set CreateZipPackage=false to skip this step.
+  -->
+  <PropertyGroup>
+    <CreateZipPackage Condition="'$(CreateZipPackage)' == '' and '$(Configuration)' != 'Debug'">true</CreateZipPackage>
+    <ZipPackageDir>$(MSBuildProjectDirectory)\..\dist\</ZipPackageDir>
+    <ZipPackagePath>$(ZipPackageDir)$(ProjectName)-$(Platform)-full.zip</ZipPackagePath>
+    <ZipPackagePath Condition="'$(WindowsAppSDKSelfContained)' != 'true'">$(ZipPackageDir)$(ProjectName)-$(Platform).zip</ZipPackagePath>
+    <!-- The files the zip is made from: <PackageStagingRoot>RadSubst\, such as dist\package\x64Release\RadSubst\. -->
+    <PackageStagingRoot>$(ZipPackageDir)package\$(Platform)$(Configuration)\</PackageStagingRoot>
+    <PackageStagingDir>$(PackageStagingRoot)$(ProjectName)\</PackageStagingDir>
+  </PropertyGroup>
+  <!--
+    Files in the build output that aren't needed to run RadSubst, left out of the zip:
+    - build by-products: debug symbols, linker leftovers, RadSubst's own metadata, and the icon (it's in the exe);
+    - the map control's page, which needs WebView2 (not shipped, see the WebView2 reference above);
+    - parts of the self-contained Windows App SDK runtime for features RadSubst doesn't use: WinUI's date and time
+      pickers (Microsoft.UI.Xaml.Phone, and its translations), Microsoft.UI.Designer (design-time support), and the
+      metadata of the SDK's APIs for push and app notifications, background tasks, app lifecycle, camera capture,
+      file pickers, power, OAuth, access control, deploying the runtime, storage and system; push notifications'
+      proxy, and restarting the app. If a future change uses one of these features, take its files off this list;
+    - the bootstrapper, which finds the shared runtime, in the self-contained build: that uses its own copy, and
+      RadSubst.exe only imports the bootstrapper in the framework build.
+  -->
+  <PropertyGroup>
+    <PackageExclude>
+      $(OutDir)**\*.pdb;$(OutDir)**\*.lib;$(OutDir)**\*.exp;$(OutDir)**\*.ilk;$(OutDir)$(TargetName).winmd;$(OutDir)*.ico;
+      $(OutDir)Microsoft.Web.WebView2.Core.*;$(OutDir)Microsoft.UI.Xaml\Assets\map.html;
+      $(OutDir)Microsoft.UI.Xaml.Phone.dll;$(OutDir)**\Microsoft.UI.Xaml.Phone.dll.mui;$(OutDir)Microsoft.UI.Designer.dll;
+      $(OutDir)Microsoft.Windows.PushNotifications.winmd;$(OutDir)PushNotificationsLongRunningTask.ProxyStub.dll;
+      $(OutDir)Microsoft.Windows.AppNotifications.winmd;$(OutDir)Microsoft.Windows.AppNotifications.Builder.winmd;$(OutDir)Microsoft.Windows.BadgeNotifications.winmd;
+      $(OutDir)Microsoft.Windows.ApplicationModel.Background.winmd;$(OutDir)Microsoft.Windows.ApplicationModel.Background.UniversalBGTask.winmd;
+      $(OutDir)Microsoft.Windows.AppLifecycle.winmd;$(OutDir)Microsoft.Windows.Media.Capture.winmd;$(OutDir)Microsoft.Windows.Storage.Pickers.winmd;
+      $(OutDir)Microsoft.Windows.System.Power.winmd;$(OutDir)Microsoft.Security.Authentication.OAuth.winmd;$(OutDir)Microsoft.Windows.Security.AccessControl.winmd;
+      $(OutDir)Microsoft.Windows.Management.Deployment.winmd;$(OutDir)Microsoft.Windows.Storage.winmd;$(OutDir)Microsoft.Windows.System.winmd;
+      $(OutDir)RestartAgent.exe
+    </PackageExclude>
+    <PackageExclude Condition="'$(WindowsAppSDKSelfContained)' == 'true'">$(PackageExclude);$(OutDir)Microsoft.WindowsAppRuntime.Bootstrap.dll</PackageExclude>
+  </PropertyGroup>
+  <!-- Copies the files needed to run RadSubst to PackageStagingDir, for the zip. -->
+  <Target Name="StagePackageFiles" AfterTargets="Build" Condition="'$(CreateZipPackage)' == 'true'">
+    <ItemGroup>
+      <_PackageFile Include="$(OutDir)**\*" Exclude="$(PackageExclude)" />
+    </ItemGroup>
+    <RemoveDir Directories="$(PackageStagingRoot)" />
+    <Copy SourceFiles="@(_PackageFile)" DestinationFiles="@(_PackageFile->'$(PackageStagingDir)%(RecursiveDir)%(Filename)%(Extension)')" />
+    <Error Condition="!Exists('$(PackageStagingDir)$(TargetName).exe')" Text="Staging the package files failed: $(TargetName).exe wasn't copied." />
+  </Target>
+  <Target Name="CreateZipPackage" AfterTargets="StagePackageFiles" Condition="'$(CreateZipPackage)' == 'true'">
+    <MakeDir Directories="$(ZipPackageDir)" />
+    <ZipDirectory SourceDirectory="$(PackageStagingRoot)" DestinationFile="$(ZipPackagePath)" Overwrite="true" />
+    <Message Importance="high" Text="$(ProjectName) -> $([System.IO.Path]::GetFullPath('$(ZipPackagePath)'))" />
+  </Target>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.ImplementationLibrary.1.0.260126.7\build\native\Microsoft.Windows.ImplementationLibrary.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\build\Microsoft.Windows.SDK.BuildTools.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\build\Microsoft.Windows.SDK.BuildTools.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\build\Microsoft.Windows.SDK.BuildTools.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\build\Microsoft.Windows.SDK.BuildTools.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Windows.SDK.BuildTools.MSIX.1.7.251221100\build\Microsoft.Windows.SDK.BuildTools.MSIX.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Base.2.7.0\build\native\Microsoft.WindowsAppSDK.Base.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Base.2.7.0\build\native\Microsoft.WindowsAppSDK.Base.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Base.2.7.0\build\native\Microsoft.WindowsAppSDK.Base.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Base.2.7.0\build\native\Microsoft.WindowsAppSDK.Base.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Runtime.2.7.0\build\native\Microsoft.WindowsAppSDK.Runtime.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Runtime.2.7.0\build\native\Microsoft.WindowsAppSDK.Runtime.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Runtime.2.7.0\build\native\Microsoft.WindowsAppSDK.Runtime.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Runtime.2.7.0\build\native\Microsoft.WindowsAppSDK.Runtime.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.7.0\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.7.0\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.7.0\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.InteractiveExperiences.2.7.0\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Foundation.2.7.0\build\native\Microsoft.WindowsAppSDK.Foundation.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Foundation.2.7.0\build\native\Microsoft.WindowsAppSDK.Foundation.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.Foundation.2.7.0\build\native\Microsoft.WindowsAppSDK.Foundation.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.Foundation.2.7.0\build\native\Microsoft.WindowsAppSDK.Foundation.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.WinUI.2.7.0\build\native\Microsoft.WindowsAppSDK.WinUI.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.WinUI.2.7.0\build\native\Microsoft.WindowsAppSDK.WinUI.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.WindowsAppSDK.WinUI.2.7.0\build\native\Microsoft.WindowsAppSDK.WinUI.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.WindowsAppSDK.WinUI.2.7.0\build\native\Microsoft.WindowsAppSDK.WinUI.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Web.WebView2.1.0.3719.77\lib\Microsoft.Web.WebView2.Core.winmd')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Web.WebView2.1.0.3719.77\lib\Microsoft.Web.WebView2.Core.winmd'))" />
+  </Target>
+</Project>

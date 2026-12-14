@@ -1,0 +1,17 @@
+namespace RadSubst
+{
+    // One row in the drive list: a subst drive that is mounted now, saved for
+    // sign-in, or both.
+    [default_interface]
+    runtimeclass DriveMapping : Microsoft.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        DriveMapping(Char letter, String target, Boolean isMounted, Boolean restoreAtLogin);
+
+        String DriveName{ get; };   // "X:"
+        String Target{ get; };
+        Boolean IsMounted{ get; };
+        String Status{ get; };
+        Microsoft.UI.Xaml.Visibility MountVisibility{ get; };
+        Boolean RestoreAtLogin;
+    }
+}

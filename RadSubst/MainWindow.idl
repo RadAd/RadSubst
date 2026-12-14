@@ -1,0 +1,12 @@
+import "DriveMapping.idl";
+
+namespace RadSubst
+{
+    [default_interface]
+    runtimeclass MainWindow : Microsoft.UI.Xaml.Window
+    {
+        MainWindow();
+
+        Windows.Foundation.Collections.IObservableVector<DriveMapping> Drives{ get; };
+    }
+}

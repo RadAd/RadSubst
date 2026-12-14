@@ -1,0 +1,14 @@
+# Build output
+Bin/
+Int/
+dist/
+x64/
+ARM64/
+[Dd]ebug/
+[Rr]elease/
+Generated Files/
+*.user
+.vs/
+
+# NuGet (packages.config restore folder)
+packages/
