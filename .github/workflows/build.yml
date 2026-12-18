@@ -1,6 +1,6 @@
 # Builds Release and ReleaseShared, x64 and ARM64, on every push and pull request, and keeps the zip the build
-# puts in dist as an artifact of the run, one file per artifact.
-# Pushing a version tag (v1.2.3, matching RadSubst/Version.h) also publishes a GitHub release with the zips;
+# puts in dist, and an Inno Setup installer, as artifacts of the run, one file per artifact.
+# Pushing a version tag (v1.2.3, matching RadSubst/Version.h) also publishes a GitHub release with the zips and installers;
 # a tag with a pre-release label (v1.2.3-beta) publishes a pre-release.
 name: Build
 
@@ -47,6 +47,19 @@ jobs:
           archive: false
           if-no-files-found: error
 
+      # Inno Setup 6 is part of the windows-2022 runner image. The installer packages the same staged files as the zip.
+      - name: Build installer
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" installer\RadSubst.iss /DPlatform=${{ matrix.platform }} /DConfiguration=${{ matrix.configuration }}
+          if ($LASTEXITCODE) { exit 1 }
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v7
+        with:
+          path: dist/RadSubst-${{ matrix.platform }}${{ matrix.configuration == 'Release' && '-full' || '' }}-setup.exe
+          archive: false
+          if-no-files-found: error
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
@@ -75,9 +88,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mapfile -t files < <(find artifacts -type f -name '*.zip' | sort)
+          mapfile -t files < <(find artifacts -type f \( -name '*.zip' -o -name '*-setup.exe' \) | sort)
           if [ ${#files[@]} -eq 0 ]; then
-            echo "::error::No zips were downloaded."
+            echo "::error::No files were downloaded."
             exit 1
           fi
           printf '%s\n' "${files[@]}"

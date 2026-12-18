@@ -6,6 +6,7 @@
 ![GitHub Commits Since Latest](https://img.shields.io/github/commits-since/RadAd/RadSubst/latest)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D4?logo=windows&logoColor=white)
 ![Architectures](https://img.shields.io/badge/arch-x64%20%7C%20ARM64-2F5C8F)
+[![Visual Studio 2026](https://img.shields.io/badge/Visual%20Studio-2026-5C2D91)](#requirements)
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
 ![WinUI 3](https://img.shields.io/badge/WinUI%203-Windows%20App%20SDK%202.7-5B7CFA)
 
@@ -35,6 +36,10 @@ A WinUI 3 (C++/WinRT) front end for `subst`.
 - RadSubst only removes drives whose target is a DOS path (`\??\...`). It won't touch real volumes
   or network drives.
 
+## Requirements
+- Visual Studio 2026 with **Desktop development with C++** and **WinUI application development** (including *C++ WinUI app development tools*)
+- Windows 10 1809 or later
+
 ## Build
 
 Requires Visual Studio 2022 with the C++ desktop and WinUI (Windows App SDK) workloads.
@@ -59,6 +64,16 @@ Release and ReleaseShared builds also zip the app, with the Visual C++ runtime i
 `RadSubst-<platform>-full.zip` (self-contained) and `RadSubst-<platform>.zip` (needs the Windows App Runtime).
 The GitHub workflow (`.github/workflows/build.yml`) builds both for x64 and ARM64 and keeps the zips; pushing a
 tag such as `v1.0.0`, matching `RadSubst/Version.h`, publishes them as a GitHub release.
+
+To make an installer (Inno Setup 6), build the configuration first, then compile `installer\RadSubst.iss`:
+
+```
+iscc installer\RadSubst.iss /DPlatform=x64 /DConfiguration=Release
+```
+
+That writes `dist\RadSubst-<platform>-full-setup.exe` (Release) or `dist\RadSubst-<platform>-setup.exe` (ReleaseShared).
+It installs for the current user by default (no admin prompt); installing for all users is offered. Uninstalling removes
+the sign-in entry and asks whether to forget the saved drives. The workflow builds the installers too.
 
 Code map:
 - `SubstService.*`: Win32 layer (`QueryDosDevice`/`DefineDosDevice`, registry, Run key)
