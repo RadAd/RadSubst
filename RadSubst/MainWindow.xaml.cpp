@@ -281,7 +281,34 @@ namespace winrt::RadSubst::implementation
         ContentDialog dialog;
         dialog.XamlRoot(Content().XamlRoot());
         dialog.Title(box_value(L"About RadSubst"));
-        dialog.Content(box_value(L"Version " RADSUBST_VERSION_STRING L"\n\nA WinUI 3 front end for subst, built with C++/WinRT."));
+
+        StackPanel panel;
+        panel.Spacing(4);
+        auto addText = [&](hstring const& text, Thickness margin = {})
+        {
+            TextBlock block;
+            block.Text(text);
+            block.TextWrapping(TextWrapping::Wrap);
+            block.IsTextSelectionEnabled(true);
+            block.Margin(margin);
+            panel.Children().Append(block);
+        };
+        auto addLink = [&](hstring const& text, hstring const& url)
+        {
+            HyperlinkButton link;
+            link.Content(box_value(text));
+            link.NavigateUri(Uri(url));
+            link.Padding(ThicknessHelper::FromLengths(0, 2, 0, 2));
+            ToolTipService::SetToolTip(link, box_value(url));
+            panel.Children().Append(link);
+        };
+        addText(L"Version " RADSUBST_VERSION_STRING);
+        addText(L"" RADSUBST_DESCRIPTION, ThicknessHelper::FromLengths(0, 8, 0, 0));
+        addText(L"" RADSUBST_COPYRIGHT, ThicknessHelper::FromLengths(0, 0, 0, 8));
+        addLink(L"GitHub repository", L"" RADSUBST_REPO_URL);
+        addLink(L"Releases and downloads", L"" RADSUBST_RELEASES_URL);
+        addLink(L"Report an issue", L"" RADSUBST_ISSUES_URL);
+        dialog.Content(panel);
         dialog.CloseButtonText(L"OK");
         dialog.DefaultButton(ContentDialogButton::Close);
         co_await dialog.ShowAsync();
